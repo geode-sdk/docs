@@ -58,7 +58,7 @@ For CMake make sure you have at least version 3.29, some distributions like Debi
 On Debian-based systems (Ubuntu, Linux Mint, ...):
 
 ```bash
-apt install clang clang-tools lld llvm cmake git
+sudo apt install clang clang-tools lld llvm cmake git
 ```
 Note: Some LTS distributions (Linux Mint) may offer old versions of Clang and CMake by default. As of the writing of this page, Clang 19 (available by appending `-19` to every package name except cmake and git on outdated distros) is the absolute minimum usable for compiling Geode mods, though version 21 or higher are recommended and compatiblity with Clang 19 may not be maintained. For updating CMake you may use the official [Kitware APT Repository](https://apt.kitware.com/).
 
