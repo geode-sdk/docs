@@ -1,6 +1,6 @@
 # Settings (Old)
 
-> :warning: **Settings have been fully reworked**. See [the docs page for the new system](/mods/settings) for more information.
+> :warning: **Settings have been fully reworked**. This page is an archive of how the system worked before Geode v3.0.0. See [the docs page for the new system](/mods/settings) for more information.
 
 Geode mods can have settings, specified in `mod.json`. These settings are automatically saved and loaded, and an UI is produced for the user to edit them in-game through the mod's page.
 

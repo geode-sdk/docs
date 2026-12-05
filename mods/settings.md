@@ -1,7 +1,5 @@
 # Settings
 
-> :warning: **Settings have been reworked. This docs page now details how to use the new system.** The docs page for the old system is [available elsewhere](/mods/settings-old).
-
 Mods will often want to have properties that the user can configure, such as how often a backup should be made or if a menu redesign should be enabled. For this, Geode provides the **Settings** system for a standardized and simple way to create user-editable properties that are preserved between bootups.
 
 All settings have an associated key, or ID. This is the key of the settings object defined in `mod.json`. Each setting is defined as a JSON object, which contains at least one key: `type`. This key defines the type of the setting, including a wide range of built-in types but also the `custom:` prefix for [defining your own types](#custom-settings).
