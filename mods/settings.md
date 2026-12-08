@@ -502,7 +502,20 @@ ButtonSettingPressedEventV3(Mod::get(), "button-example").listen([] (auto key) {
 ```
 
 ### Info (`info`)
-See https://github.com/geode-sdk/geode/pull/1903 ; better documentation TBA
+
+![An image showcasing a basic info setting](/assets/settings/info.png)
+
+Info settings create a `geode::BoxedLabel` that you can use to display information, similar to Geode's own label in the settings menu.
+
+```json
+"info-setting-example": {
+    "type": "info",
+    // The text for the label is stored in the description key
+    "description": "Hey! Don't listen to that guy! All of us are enjoying the groove! Nothing bad is going on in this party... yeah",
+    // The background color of the label
+    "color": "#FF0000"
+}
+```
 
 ---
 
