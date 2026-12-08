@@ -474,7 +474,7 @@ Button settings are buttons that the user can click on.
 }
 ```
 
-You can also add multiple buttons under the same setting type
+You can also create multiple buttons under the same setting.
 
 ```json
 "button-example": {
@@ -486,6 +486,7 @@ You can also add multiple buttons under the same setting type
     "description": "My amazing buttons!"
 }
 ```
+
 ![An image showcasing a pair of buttons](/assets/settings/button-pair.png)
 
 You can check whether the button was pressed with the `ButtonSettingPressedEventV3` event:
