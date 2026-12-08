@@ -459,7 +459,46 @@ The key value needs to be the full key name, including mod ID. For example, to m
 ```
 
 ### Button (`button`)
-See https://github.com/geode-sdk/geode/pull/1903 ; better documentation TBA
+
+![An image showcasing a basic button setting](/assets/settings/button.png)
+
+Button settings are buttons that the user can click on.
+
+```json
+"button-example": {
+    "type": "button",
+    "buttons": {
+        "my-amazing-button": "Press me!"
+    },
+    "description": "My amazing buttons!"
+}
+```
+
+You can also add multiple buttons under the same setting type
+
+```json
+"button-example": {
+    "type": "button",
+    "buttons": {
+        "my-amazing-button": "Press me!",
+        "my-even-more-amazing-button": "Press me too!"
+    },
+    "description": "My amazing buttons!"
+}
+```
+![An image showcasing a pair of buttons](/assets/settings/button-pair.png)
+
+You can check whether the button was pressed with the `ButtonSettingPressedEventV3` event:
+
+```cpp
+ButtonSettingPressedEventV3(Mod::get(), "button-example").listen([] (auto key) {
+    if (key == "my-amazing-button") {
+        log::info("My amazing button was pressed!");
+    } else if (key == "my-even-more-amazing-button") {
+        log::info("My even more amazing button was pressed!");
+    }
+}).leak()
+```
 
 ### Info (`info`)
 See https://github.com/geode-sdk/geode/pull/1903 ; better documentation TBA
@@ -743,6 +782,8 @@ struct matjson::Serialize<MyComplexSettingValue> {
 Custom settings do not necessarily need to inherit from the `SettingValueNodeV3<T>` helper. For example, if you wanted to make a non-conventional setting, like show a non-interactive graphic or button, you can inherit directly from `SettingV3`.
 
 **As an example, here's a custom setting type for a button that opens a website when clicked:**
+
+> :warning: For custom buttons, **it is reccomended you use the [Button](#button-button) setting type.**
 
 ![An image showcasing the custom button setting in action in Geode](/assets/settings/custom-button.png)
 
