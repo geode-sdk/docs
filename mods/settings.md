@@ -468,9 +468,9 @@ Button settings are buttons that the user can click on.
 "button-example": {
     "type": "button",
     "buttons": {
-        "my-amazing-button": "Press me!"
+        "groovy-button": "Get Groovy!"
     },
-    "description": "My amazing buttons!"
+    "description": "Let's get more groovy!"
 }
 ```
 
@@ -480,10 +480,10 @@ You can also create multiple buttons under the same setting.
 "button-example": {
     "type": "button",
     "buttons": {
-        "my-amazing-button": "Press me!",
-        "my-even-more-amazing-button": "Press me too!"
+        "groovy-button": "Get Groovy!",
+        "lame-button": "Become lame"
     },
-    "description": "My amazing buttons!"
+    "description": "Let's get more groovy!"
 }
 ```
 
@@ -493,10 +493,18 @@ You can check whether the button was pressed with the `ButtonSettingPressedEvent
 
 ```cpp
 ButtonSettingPressedEventV3(Mod::get(), "button-example").listen([] (auto key) {
-    if (key == "my-amazing-button") {
-        log::info("My amazing button was pressed!");
-    } else if (key == "my-even-more-amazing-button") {
-        log::info("My even more amazing button was pressed!");
+    if (key == "groovy-button") {
+        FLAlertLayer::create(
+            "Groovy-fied",
+            "You are now <co>EXTRA GROOVY</c>",
+            "YES!"
+        )->show();
+    } else if (key == "lame-button") {
+        FLAlertLayer::create(
+            "Lame",
+            "Why would you do this to yourself",
+            "IDK"
+        )->show();
     }
 }).leak()
 ```
