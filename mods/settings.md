@@ -457,12 +457,55 @@ The key value needs to be the full key name, including mod ID. For example, to m
     }
 }
 ```
+---
 
 ### Button (`button`)
-See https://github.com/geode-sdk/geode/pull/1903 ; better documentation TBA
+![An image showcasing two custom setting buttons](/assets/settings/custom-button-new.png)
+
+Button settings allow you to add one or more buttons that can be clicked to perform an action. They don't store any value themselves, and you must listen for clicks to then perform the desired action.
+
+```json
+"my-buttons": {
+    "type": "button",
+    "buttons": { // button identifier against the display text.
+        "button-key-one": "Button One",
+        "button-key-two": "Button Two"
+    },
+    "description": "Description of what each button does."
+}
+```
+All the buttons contained in a single entry will show on the same settings row (keyed `my-buttons` in the above example). If you want to separate them, you can place them into separate rows.
+
+The keys you use for your buttons are what your code will receive in a listener function. You can listen for a button click using the event returned from `geode::ButtonSettingPressedEventV3`, providing the name of your settings row.
+```cpp
+ButtonSettingPressedEventV3(Mod::get(), "my-buttons").listen([](auto buttonKey) {
+    if (buttonKey == "button-key-one")
+        log::debug("Button One was pressed!");
+    else
+        log::debug("Button Two was pressed!");
+}).leak();
+```
+
+> :information_source: Don't forget to store or `.leak()` the `ListenerHandle` for your settings listener. If it's destroyed, your settings button will no longer work.
+
+
+Buttons will always be enabled, as long as your mod is enabled and all `enable-if` conditions are met (see [Enable If Conditions](#enable-if)).
+
+---
 
 ### Info (`info`)
-See https://github.com/geode-sdk/geode/pull/1903 ; better documentation TBA
+![An image showcasing the info setting type](/assets/settings/info.png)
+
+`info` settings allow you to display information in your mod's settings menu inside a colored box, like Geode does in its settings menu.
+```json
+"my-info": {
+    "type": "info",
+    "description": "Text I want inside of my information box",
+    "color": "#FFAA00"
+}
+```
+
+The `color` field accepts any color in hex format.
 
 ---
 
@@ -745,6 +788,8 @@ Custom settings do not necessarily need to inherit from the `SettingValueNodeV3<
 **As an example, here's a custom setting type for a button that opens a website when clicked:**
 
 ![An image showcasing the custom button setting in action in Geode](/assets/settings/custom-button.png)
+
+> :warning: This code is for example purposes only. For button settings, you should use the [provided button support](#button).
 
 ```cpp
 #include <Geode/loader/SettingV3.hpp>
