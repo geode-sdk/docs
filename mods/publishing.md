@@ -43,6 +43,8 @@ Make sure to **increase your mod version** when updating it! You should be follo
 
 If you are a **verified** developer, then the update will automatically be accepted onto the index, without the need of approval from an **index admin**. For non-verified developers they go through the standard approval process, which can be tracked in the same way as new mod submissions.
 
+You can also publish updates automatically from GitHub Actions or Codeberg using [trusted publishing](/mods/trusted-publishing).
+
 ## What are **verified** developers?
 
 Being a verified developer has the sole benefit of not requiring your mod updates to be checked by an **index admin** (and a cool role on the Discord server). **Newly created mods** will still have to go through the verification process. Of course, this means that we do not give the verified status easily. You can become a verified developer by having good quality mods (or mod, you don't have to upload tens of them), proving that you are trustworthy, and being an overall helpful figure in the modding community.
