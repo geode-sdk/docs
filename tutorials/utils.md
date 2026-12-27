@@ -810,7 +810,7 @@ auto* provider = ColorProvider::get();
 Registers the given color under the given ID. If a color under the given ID already exists, it does nothing.
 
 ```cpp
-ColorProvider::get()->registerColor("my-color"_cc4b, ccColor4B {255, 170, 0, 50});
+ColorProvider::get()->define("my-color"_cc4b, ccColor4B {255, 170, 0, 50});
 ```
 
 > :information_source: There is an overload of this function that accepts `ccColor3B` and assumes an alpha of 255.
