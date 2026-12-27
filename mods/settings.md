@@ -459,10 +459,71 @@ The key value needs to be the full key name, including mod ID. For example, to m
 ```
 
 ### Button (`button`)
-See https://github.com/geode-sdk/geode/pull/1903 ; better documentation TBA
+
+![An image showcasing a basic button setting](/assets/settings/button.png)
+
+Button settings are buttons that the user can click on.
+
+```json
+"button-example": {
+    "type": "button",
+    "buttons": {
+        "groovy-button": "Get Groovy!"
+    },
+    "description": "Let's get more groovy!"
+}
+```
+
+You can also create multiple buttons under the same setting.
+
+```json
+"button-example": {
+    "type": "button",
+    "buttons": {
+        "groovy-button": "Get Groovy!",
+        "lame-button": "Become lame"
+    },
+    "description": "Let's get more groovy!"
+}
+```
+
+![An image showcasing a pair of buttons](/assets/settings/button-pair.png)
+
+You can check whether the button was pressed with the `ButtonSettingPressedEventV3` event:
+
+```cpp
+ButtonSettingPressedEventV3(Mod::get(), "button-example").listen([] (auto key) {
+    if (key == "groovy-button") {
+        FLAlertLayer::create(
+            "Groovy-fied",
+            "You are now <co>EXTRA GROOVY</c>",
+            "YES!"
+        )->show();
+    } else if (key == "lame-button") {
+        FLAlertLayer::create(
+            "Lame",
+            "Why would you do this to yourself",
+            "IDK"
+        )->show();
+    }
+}).leak()
+```
 
 ### Info (`info`)
-See https://github.com/geode-sdk/geode/pull/1903 ; better documentation TBA
+
+![An image showcasing a basic info setting](/assets/settings/info.png)
+
+Info settings create a `geode::BoxedLabel` that you can use to display information, similar to Geode's own label in the settings menu.
+
+```json
+"info-setting-example": {
+    "type": "info",
+    // The text for the label is stored in the description key
+    "description": "Hey! Don't listen to that guy! All of us are enjoying the groove! Nothing bad is going on in this party... yeah",
+    // The background color of the label
+    "color": "#FF0000"
+}
+```
 
 ---
 
@@ -743,6 +804,8 @@ struct matjson::Serialize<MyComplexSettingValue> {
 Custom settings do not necessarily need to inherit from the `SettingValueNodeV3<T>` helper. For example, if you wanted to make a non-conventional setting, like show a non-interactive graphic or button, you can inherit directly from `SettingV3`.
 
 **As an example, here's a custom setting type for a button that opens a website when clicked:**
+
+> :warning: For custom buttons, **it is reccomended you use the [Button](#button-button) setting type.**
 
 ![An image showcasing the custom button setting in action in Geode](/assets/settings/custom-button.png)
 
