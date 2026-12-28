@@ -94,9 +94,18 @@ auto contents = file::readBinary("myfile");
 Attempts to read the contents of the given file as a JSON object.
 
 ```cpp
-auto contents = file::readBinary("myfile.json");
-int val1 = contents["my-key-one"].asInt();
-//...
+auto contents = file::readJson("myfile.json");
+if (contents.isErr()) {
+    log::warn("Failed to read JSON: {}", contents.unwrapErr());
+    return;
+}
+
+auto json = contents.unwrap();
+auto value = json["my-key-one"].asInt();
+
+if (value.isOk()) {
+    int val1 = value.unwrap();
+}
 ```
 
 ---
@@ -159,7 +168,7 @@ Attempts to write the given byte span to the given file.
 ```cpp
 // ByteSpan is defined as an std::span of const uint8_t,
 // so anything that can be converted to that is fine.
-std::array<uint8_t, 6> data {0xFF, 0xCC, 0xAB};
+std::array<uint8_t, 3> data {0xFF, 0xCC, 0xAB};
 auto res = file::writeBinary("myFile", data);
 
 if (res.isErr()) {
@@ -264,7 +273,7 @@ In the above example, `myZip` now contains a new file `my-file`, containing the 
 Reads the contents of a file on the disk and adds it as an entry to the zip archive.
 
 ```cpp
-myZip->add("my-file");
+auto result = myZip->addFrom("my-file.txt", "assets");
 ```
 
 > :information_source: The name of the file in the archive will be the same as the name of the file on the disk. To rename it, read the data yourself, then call `add`.
@@ -296,12 +305,10 @@ myZip->addFolder("folder-name");
 Returns the archive's data as a `ByteVector`.
 
 ```cpp
-auto dataRes = myZip->getData();
+auto data = myZip->getData();
 
-if (dataRes.isOk()) {
-    for (auto byte: dataRes.unwrap()) {
-        //...
-    }
+for (auto byte: data) {
+    //...
 }
 ```
 
@@ -325,7 +332,7 @@ Opens a zip file on disk, ready for reading.
 ```cpp
 auto unzipRes = Unzip::create("my-file.zip");
 
-if (unzipRes.isOk) {
+if (unzipRes.isOk()) {
     //...
 }
 ```
@@ -405,8 +412,8 @@ auto extractRes = myUnzip->extractAllTo("target-path");
 Sets a function that is called when each entry of the archive is extracted, taking the current entry number and the total number of entries. This only applies to `extractAllTo`.
 
 ```cpp
-myZip->setProgressCallback([](uint32_t current, uint32_t total) -> void {
-    log::info("extracting: {} of {}", current, total);
+myUnzip->setProgressCallback([](uint32_t current, uint32_t total) -> void {
+    log::info("Extracting: {} of {}", current, total);
 });
 ```
 
