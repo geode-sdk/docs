@@ -22,24 +22,6 @@ On this page:
 - [Other number and string manipulation](#other-number-and-string-manipulation)
 
 ---
-# geode::addresser
-
-### addresser::getNonVirtual(Function func) <small>→ `intptr_t`</small>
-
-Returns the real address of the given non-virtual function.
-```cpp
-auto onNewsAddress = addresser::getNonVirtual(&MenuLayer::onNews);
-```
-
----
-
-### addresser::getVirtual(Function func) <small>→ `intptr_t`</small>
-Returns the real address of the given virtual function.
-```cpp
-auto menuLayerInitAddress = addresser::getVirtual(&MenuLayer::init);
-```
-
----
 
 # geode::cast
 > :information_source: In the functions below, you will see two template parameters, representing the class to cast to and the class to cast from respectively. You will most likely only ever need to provide the typename to cast to, as the compiler can usually infer the type being cast from.
