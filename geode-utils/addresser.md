@@ -27,3 +27,38 @@ auto menuLayerInitAddress = addresser::getVirtual(&MenuLayer::init);
 ```
 
 ---
+
+### addresser::getThunkOffset(Function func, Class self) <small>→ `intptr_t`</small>
+
+Retrieves the `this` pointer adjustment for a class member function. Useful for when a method acts on a subclass of the given object.
+
+```cpp
+Derived* object = new Derived();
+
+auto adjusted = geode::addresser::thunkAdjust(&Base::virtualMethod, object);
+```
+
+---
+
+### addresser::rthunkAdjust() <small>→ `intptr_t`</small>
+
+Undoes the pointer adjustment performed by `thunkAdjust`.
+
+```cpp
+Derived* object = new Derived();
+
+auto adjusted = geode::addresser::thunkAdjust(&Base::virtualMethod, object);
+auto original = geode::addresser::rthunkAdjust(&Base::virtualMethod, adjusted);
+```
+
+---
+
+### addresser::cachedInstance\<Class\>() <small>→ `intptr_t`</small>
+
+Returns a cached instance of `Class`, creating one if it is not already cached.
+
+```cpp
+auto instance = geode::addresser::cachedInstance<MyClass>();
+```
+
+---
