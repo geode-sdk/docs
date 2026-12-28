@@ -563,7 +563,7 @@ Utility functions for interacting with the game.
 
 ---
 
-### geode::utils::game::exit(bool saveData) <small>→ `void`</small>
+### game::exit(bool saveData) <small>→ `void`</small>
 
 Exits the game, with the option to save data.
 
@@ -573,7 +573,7 @@ game::exit(true);
 
 ---
 
-### geode::utils::game::restart(bool saveData, bool safeMode = false) <small>→ `void`</small>
+### game::restart(bool saveData, bool safeMode = false) <small>→ `void`</small>
 
 Restarts the game, with the option to save data from this session, and the option to restart in safe mode.
 
@@ -730,7 +730,7 @@ Like `containsAny`, but only returns true if _all_ strings in `subs` are present
 Counts how many times `c` appears in `str`.
 
 ```cpp
-string::count("Mississippi", "s") -> 4
+string::count("Mississippi", 's') // 4
 ```
 
 ---
@@ -830,7 +830,7 @@ auto color = ColorProvider::get()->color("my-color"_cc4b);
 Overrides the color associated with `id`. It does not delete it.
 
 ```cpp
-Colorprovider::get()->override("my-color"_cc4b, ccColor4B {255, 170, 0, 150});
+ColorProvider::get()->override("my-color"_cc4b, ccColor4B {255, 170, 0, 150});
 ```
 
 ---
@@ -933,7 +933,7 @@ See [Web Requests](/tutorials/fetch).
 Hooks take a similar form to [manual hooks](/tutorials/manualhooks), where you write an explicit detour elsewhere in your codebase.
 
 ---
-### create(char const* className, char const* selectorName, Func function, HookMetadata metadata = HookMetadata()) <small>→ `Result<std::shared_ptr<Hook>>`</small>
+### ObjcHook::create(char const* className, char const* selectorName, Func function, HookMetadata metadata = HookMetadata()) <small>→ `Result<std::shared_ptr<Hook>>`</small>
 
 Creates a new hook on the given Objective-C function, as shown in the example below.
 
@@ -1205,7 +1205,7 @@ Geode uses a limited subset of SemVer, being `major.minor.patch` with optional `
 - `compare(VersionInfo const& version) -> bool` returns whether the given version satisfies the comparison.
 - `compareWithReason(VersionInfo const& version) -> VersionCompareResult` is the same check as above, but returns why it failed.
 
-### semverCompare
+### SemVer comparisons
 - `semverCompare(VersionInfo const& current, VersionInfo const& target) -> bool` returns whether the current version can run something built for the target version.
 
 ---
@@ -1218,19 +1218,19 @@ GD uses these for random number encoding, etc. You won't need to use them.
 
 ### geode::utils::ranges
 Various functions for interacting with ranged containers:
-- `find(T const& cont, Predicate fun) -> std::optional<T::value_type>` returns a copy of the first element matching the predicate, or `std::nullopt` if there isn't one.
-- `indexOf(C const& cont, value_type const& elem) -> std::optional<size_t>` returns the index of the first element equal to the given one, or `std::nullopt`. Also has an overload that takes a predicate instead of a value.
-- `move(T& cont, value_type const& elem, size_t where) -> bool` moves the first element equal to the given one to the given index, shifting the others along. Returns false if the index is out of range or the element isn't found.
-- `join(C const& cont, std::string_view separator) -> std::string` joins the elements into one string, putting the separator between them. Also has an overload that takes an output type and separator, and another with an extra converter function that turns each element into the output type.
-- `push(T& container, T const& toAdd) -> C&` appends all the elements of the second container to the first, and returns the first.
-- `concat(T const& cont, T::value_type const& value) -> T` returns a copy of the container with the given value added to the end. Also has an overload that takes a second container, which returns the two joined together.
-- `remove(T& container, T::value_type const& value) -> T&` removes every element equal to the given value, and returns the container. Also has an overload that takes a predicate.
-- `filter(T const& container, Predicate filterFun) -> T` returns a new container holding only the elements the predicate accepts.
-- `reduce<R>(T const& container, Reducer reducer) -> R` folds the container into a single value.
+- `find<T>(T const& cont, Predicate fun) -> std::optional<T::value_type>` returns a copy of the first element matching the predicate, or `std::nullopt` if there isn't one.
+- `indexOf<T>(T const& cont, value_type const& elem) -> std::optional<size_t>` returns the index of the first element equal to the given one, or `std::nullopt`. Also has an overload that takes a predicate instead of a value.
+- `move<T>(T& cont, value_type const& elem, size_t where) -> bool` moves the first element equal to the given one to the given index, shifting the others along. Returns false if the index is out of range or the element isn't found.
+- `join<T>(T const& cont, std::string_view separator) -> std::string` joins the elements into one string, putting the separator between them. Also has an overload that takes an output type and separator, and another with an extra converter function that turns each element into the output type.
+- `push<T>(T& container, T const& toAdd) -> T&` appends all the elements of the second container to the first, and returns the first.
+- `concat<T>(T const& cont, T::value_type const& value) -> T` returns a copy of the container with the given value added to the end. Also has an overload that takes a second container, which returns the two joined together.
+- `remove<T>(T& container, T::value_type const& value) -> T&` removes every element equal to the given value, and returns the container. Also has an overload that takes a predicate.
+- `filter<T>(T const& container, Predicate filterFun) -> T` returns a new container holding only the elements the predicate accepts.
+- `reduce<T, R>(T const& container, Reducer reducer) -> R` folds the container into a single value.
 - `map<Into>(From const& from, Mapper mapper) -> Into` returns a new container of the given type, holding the result of calling the mapper on each element.
-- `min(T const& container) -> T::value_type` returns the smallest element. Also has an overload `min<CT>(T const& container, Member member) -> T`.
-- `max(T const& container) -> T::value_type` returns the largest element. Also has an overload `max<CT>(T const& container, Member member) -> T`.
-- `reverse(C&& iter) -> ReverseWrapper<T>` wraps a container so that a range-based for loop goes through it backwards.
+- `min<T>(T const& container) -> T::value_type` returns the smallest element. Also has an overload `min<CT>(T const& container, Member member) -> T`.
+- `max<T>(T const& container) -> T::value_type` returns the largest element. Also has an overload `max<CT>(T const& container, Member member) -> T`.
+- `reverse<T>(T&& iter) -> ReverseWrapper<T>` wraps a container so that a range-based for loop goes through it backwards.
 
 ---
 
