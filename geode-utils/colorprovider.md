@@ -9,9 +9,9 @@ order: 8
 
 The `ColorProvider` is a shared collection of named colors. It lets texture packs and themes change colors that a mod would otherwise hardcode. Other mods, and GD itself, usually hardcode UI colors. Registering them here allows texture packs to override them without requiring any special logic to do so.
 
-Most of the functions shown below also have equivalents for working with `ccColor3B` objects.
+All of the functions shown below also have equivalents for working with `ccColor3B` objects, assuming an alpha of 255, unless stated otherwise.
 
-> :information_source: Like `_spr`, `_cc3b` and `_cc4b` can be used to add your mod's identifier to your own registered colors' IDs. This is highly recommended.
+> :information_source: Suffixing string literals with `_cc3b` and `_cc4b` for `ccColor3B` and `ccColor4B` respectively can be used to quickly retrieve colors you have created in your mod, for example `auto myColor = "my-color"_cc4b`. These will only work if you've prefixed your color identifiers with `_spr` when creating them.
 
 ---
 
@@ -30,18 +30,19 @@ auto* provider = ColorProvider::get();
 Registers the given color under the given ID. If a color under the given ID already exists, it does nothing.
 
 ```cpp
-ColorProvider::get()->define("my-color"_cc4b, ccColor4B {255, 170, 0, 50});
+ColorProvider::get()->define("my-color"_spr, ccColor4B {255, 170, 0, 50});
 ```
 
-> :information_source: There is an overload of this function that accepts `ccColor3B` and assumes an alpha of 255.
 ---
 ### ColorProvider::color(std::string_view id) <small>→ `ccColor4B`</small>
 
 Returns the stored color associated with `id`, if present.
 
 ```cpp
-auto color = ColorProvider::get()->color("my-color"_cc4b);
+auto color = ColorProvider::get()->color("my-color");
 ```
+
+> :information_source: This function does not have an overload for `ccColor3b`. Instead, you should use `ColorProvider::color3b`.
 
 ---
 
@@ -50,7 +51,7 @@ auto color = ColorProvider::get()->color("my-color"_cc4b);
 Overrides the color associated with `id`, which can be restored later using `reset`.
 
 ```cpp
-ColorProvider::get()->override("my-color"_cc4b, ccColor4B {255, 170, 0, 150});
+ColorProvider::get()->override("my-color", ccColor4B {255, 170, 0, 150});
 ```
 
 ---
@@ -60,7 +61,7 @@ ColorProvider::get()->override("my-color"_cc4b, ccColor4B {255, 170, 0, 150});
 Removes the override present for the color associated with `id`, restoring the original.
 
 ```cpp
-ColorProvider::get()->reset("my-awesome-color"_cc4b);
+ColorProvider::get()->reset("my-awesome-color");
 ```
 
 ---
