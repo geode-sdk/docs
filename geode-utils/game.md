@@ -31,3 +31,12 @@ game::restart(false, true); // no data saved, and rebooting to safe mode.
 ```
 
 ---
+
+### game::launchLoaderUninstaller(bool deleteData) <small>→ `void`</small>
+
+Launches the Geode loader uninstaller, with the option to delete mod save data.
+
+```cpp
+game::launchLoaderUninstaller(true);
+```
+---
