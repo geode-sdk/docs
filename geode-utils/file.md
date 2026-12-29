@@ -10,6 +10,18 @@ order: 3
 Provides various utilities for interacting with files on the disk.
 
 ---
+### FileError
+
+A `FileError` is the main error class for failed filesystem operations. It has three types:
+- `Unknown`, when the reason for failure is unknown
+- `AspError`, when the reason for failure comes from the underlying `asp` function(s) used
+- `TemporaryFileError`, when the failure is to do with temporary files
+
+There are two methods you need to know about:
+- `value()`, which returns the underlying error enum
+- `toString()`, which formats the error as a human-readable string
+
+---
 
 ### file::createDirectory(asp::fs::PathView path) <small>→ `Result<void, FileError>`</small>
 
