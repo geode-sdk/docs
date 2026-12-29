@@ -72,6 +72,9 @@ for (auto part: parts) {
     //...
 }
 ```
+
+> :information_source: Providing no `split` argument will return a vector of `char`, containing every character in the string.
+
 ---
 
 ### string::join(std::span<std::string const> strs, std::string_view separator) <small>→ `std::string`</small>
@@ -167,4 +170,67 @@ std::string b = "hi there";
 string::caseInsensitiveCompare(a, b); // std::strong_ordering::equal
 ```
 
+> :information_source: If you don't want to add an extra check to see if the return value is `std::strong_ordering::equal`, you can use `equalsIgnoreCase`, which calls this function and returns whether the result is `std::strong_ordering::equal`.
+
+---
+
+### string::isUtf8(std::string_view str) <small>→ `bool`</small>
+
+Checks whether the given string is valid UTF-8.
+
+```cpp
+bool isUtf8 = string::isUtf8(myStr);
+```
+
+---
+
+### string::utf16ToUtf8(std::u16string_view str) <small>→ `Result<std::string>`</small>
+
+Attempts to convert the given UTF-18 string to UTF-8.
+
+---
+
+### string::utf8ToUtf16(std::string_view str) <small>→ `Result<std::u16string>`</small>
+
+Attempts to convert the given UTF-8 string to UTF-16.
+
+---
+
+### string::utf32ToUtf8(std::u32string_view str) <small>→ `Result<std::string>`</small>
+
+Attempts to conver the given UTF-32 string to UTF-8.
+
+---
+
+### string::utf8ToUtf32(std::string_view str) <small>→ `Result<std::u32string>`</small>
+
+Attempts to convert the given UTF-8 string to UTF-32.
+
+---
+
+### string::splitView(std::string_view str, std::string_view split) <small>→ `std::vector<std::string_view>>`</small>
+
+Also accepts `char split`.
+
+Splits the given string at `split`, returning non-owning views.
+
+---
+
+### string::filter(std::string_view filter, std::string_view allowed) <small>→ `std::string`</small>
+
+Returns the given string, but only containing characters in `allowed`.
+
+```cpp
+string::filter(myStr, "abcdefg");
+```
+
+---
+
+### string::remove(std::string_view filter, std::string_view disallowed)
+
+Returns the given string with any characters in `disallowed` removed.
+
+```cpp
+string::remove(myStr, "#@");
+```
 ---
