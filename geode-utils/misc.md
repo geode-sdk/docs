@@ -7,6 +7,18 @@ order: 15
 
 Below are miscellaneous classes and functions.
 
+On this page:
+- [Class wrappers and more](#class-wrappers-and-more)
+- [SeedValue and more](#seedvalue-and-more) 
+- [geode::utils::ranges](#geodeutilsranges)
+- [JsonExpectedValue](#jsonexpectedvalue)
+
+---
+
+# Class wrappers and more
+
+These are convenient functions for interacting with cocos containers.
+
 ### CCArrayInserter
 
 An `std::back_inserter` like class for CCArrays.
@@ -27,44 +39,262 @@ A wrapper for `CCMenuItem` that provides more useful constructors like taking a 
 
 A wrapper for CallFunc that takes a lambda.
 
-### Touch priority
+---
 
-Recursively sets the touch priority of the children of the object called on based on itself.
+# SeedValue and more
+
+> :information_source: These types are mainly used to represent values stored internally by Geometry Dash. You probably won't need to construct or manipulate them directly.
+
+A seed value stores an integer alongside a seed. The stored representation uses three components:
+- `V`, the original value stored
+- `S`, the seed
+- `R`, the encoded value, being `V + S`
+
+The letters in each type's name describe the order of its components in its internal storage, for example `SeedValueRSV` stores them in the order `encoded, seed, original`.
+
+The two main methods you will need to know about are `operator int` and `.value()`, which both do the same thing - return the original value.
+
+---
+
+# geode::utils::ranges
+Various functions for interacting with ranged containers.
+
+> :information_source: Most of these functions have equivalents in the C++ standard library.
+
+---
+
+### contains\<T\>(T const& cont, T::value_type const& elem) <small>→ `bool`</small>
+
+Returns whether the container contains the given element.
 
 ```cpp
-handleTouchPriority(this);
+bool hasFive = ranges::contains(numbers, 5);
 ```
 
 ---
 
-### SeedValue
+### contains\<T\>(T const& cont, Predicate fun) <small>→ `bool`</small>
 
-GD uses these for random number encoding, etc. You won't need to use them.
+Returns whether any element in the container matches the predicate.
 
----
-
-### geode::utils::ranges
-Various functions for interacting with ranged containers:
-- `find<T>(T const& cont, Predicate fun) -> std::optional<T::value_type>` returns a copy of the first element matching the predicate, or `std::nullopt` if there isn't one.
-- `indexOf<T>(T const& cont, value_type const& elem) -> std::optional<size_t>` returns the index of the first element equal to the given one, or `std::nullopt`. Also has an overload that takes a predicate instead of a value.
-- `move<T>(T& cont, value_type const& elem, size_t where) -> bool` moves the first element equal to the given one to the given index, shifting the others along. Returns false if the index is out of range or the element isn't found.
-- `join<T>(T const& cont, std::string_view separator) -> std::string` joins the elements into one string, putting the separator between them. Also has an overload that takes an output type and separator, and another with an extra converter function that turns each element into the output type.
-- `push<T>(T& container, T const& toAdd) -> T&` appends all the elements of the second container to the first, and returns the first.
-- `concat<T>(T const& cont, T::value_type const& value) -> T` returns a copy of the container with the given value added to the end. Also has an overload that takes a second container, which returns the two joined together.
-- `remove<T>(T& container, T::value_type const& value) -> T&` removes every element equal to the given value, and returns the container. Also has an overload that takes a predicate.
-- `filter<T>(T const& container, Predicate filterFun) -> T` returns a new container holding only the elements the predicate accepts.
-- `reduce<T, R>(T const& container, Reducer reducer) -> R` folds the container into a single value.
-- `map<Into>(From const& from, Mapper mapper) -> Into` returns a new container of the given type, holding the result of calling the mapper on each element.
-- `min<T>(T const& container) -> T::value_type` returns the smallest element. Also has an overload `min<CT>(T const& container, Member member) -> T`.
-- `max<T>(T const& container) -> T::value_type` returns the largest element. Also has an overload `max<CT>(T const& container, Member member) -> T`.
-- `reverse<T>(T&& iter) -> ReverseWrapper<T>` wraps a container so that a range-based for loop goes through it backwards.
-
-> :information_source: Most of these functions have equivalents in the C++ standard library.
-
+```cpp
+bool hasLargeNumber = ranges::contains(numbers, [](int n) -> bool {
+    return n > 5;
+});
+```
 
 ---
 
-### JsonExpectedValue
+### find\<T\>(T const& cont, Predicate fun) <small>→ `std::optional<T::value_type>`</small>
+
+Returns a copy of the first element matching the predicate, or `std::nullopt` if no element matches.
+
+```cpp
+auto result = ranges::find(numbers, [](int n) -> bool {
+    return n > 5;
+});
+```
+
+---
+
+### indexOf\<T\>(T const& cont, T::value_type const& elem) <small>→ `std::optional<size_t>`</small>
+
+Returns the index of the first element equal to the given value.
+
+```cpp
+auto index = ranges::indexOf(numbers, 5);
+```
+
+---
+
+### indexOf\<T\>(T const& cont, Predicate fun) <small>→ `std::optional<size_t>`</small>
+
+Returns the index of the first element matching the predicate, or `std::nullopt` if no element matches.
+
+```cpp
+auto index = ranges::indexOf(numbers, [](int n) -> bool {
+    return n > 5;
+});
+```
+
+---
+
+### move\<T\>(T& cont, T::value_type const& elem, size_t to) <small>→ `bool`</small>
+
+Moves the first matching element to the specified index, returning a `bool` indicating its success.
+
+```cpp
+ranges::move(numbers, 5, 0);
+```
+
+---
+
+### join\<T\>(T const& cont, std::string_view separator) <small>→ `std::string`</small>
+
+Joins the elements of the container into a string, placing the separator between adjacent elements.
+
+```cpp
+auto text = ranges::join(numbers, ", ");
+```
+
+---
+
+### join\<T, Out\>(T const& cont, std::string_view separator, Out out) <small>→ `std::string`</small>
+
+Joins the elements after converting them to the given form.
+
+```cpp
+auto text = ranges::join(numbers, ", ", [](int n) -> std::string {
+    return fmt::to_string(n);
+});
+```
+
+---
+
+### push\<T\>(T& cont, T const& other) <small>→ `T&`</small>
+
+Appends the elements of `other` to `cont` and returns `cont`.
+
+```cpp
+ranges::push(numbers, moreNumbers);
+```
+
+---
+
+### concat\<T\>(T const& cont, T const& other) <small>→ `T`</small>
+
+Returns a new container containing the elements of both input containers.
+
+```cpp
+auto combined = ranges::concat(numbers, moreNumbers);
+```
+
+---
+
+### concat\<T\>(T const& cont, T::value_type const& elem) <small>→ `T`</small>
+
+Returns a new container containing the elements of `cont`, followed by `elem`.
+
+```cpp
+auto combined = ranges::concat(numbers, 42);
+```
+
+---
+
+### remove\<T\>(T& cont, T::value_type const& elem) <small>→ `T&`</small>
+
+Removes all elements equal to the given value from the container and returns the modified container.
+
+```cpp
+ranges::remove(numbers, 5);
+```
+
+---
+
+### remove\<T\>(T& cont, Predicate fun) <small>→ `T&`</small>
+
+Removes all elements matching the predicate from the container and returns the modified container.
+
+```cpp
+ranges::remove(numbers, [](int n) -> bool {
+    return n < 0;
+});
+```
+
+---
+
+### filter\<T\>(T const& cont, Predicate fun) <small>→ `T`</small>
+
+Returns a new container containing only the elements matching the predicate.
+
+```cpp
+auto positives = ranges::filter(numbers, [](int n) -> bool {
+    return n > 0;
+});
+```
+
+---
+
+### reduce\<R, T\>(T const& cont, Reducer fun) <small>→ `R`</small>
+
+Reduces the container to a single value. The reducer receives the accumulator by reference and updates it for each element.
+
+```cpp
+int sum = ranges::reduce<int>(numbers, [](int& result, int n) -> void {
+    result += n;
+});
+```
+
+---
+
+### map\<Out, T\>(T const& cont, Mapper fun) <small>→ `Out`</small>
+
+Transforms each element using the mapper and returns the results in a new container of type `Out`.
+
+```cpp
+auto strings = ranges::map<std::vector<std::string>>(numbers, [](int n) -> std::string {
+    return fmt::to_string(n);
+});
+```
+
+---
+
+### min\<T\>(T const& cont) <small>→ `T::value_type`</small>
+
+Returns the smallest element in the container.
+
+```cpp
+int smallest = ranges::min(numbers);
+```
+
+---
+
+### min\<Out, T\>(T const& cont, Projection projection) <small>→ `Out`</small>
+
+Applies the projection to each element and returns the smallest projected value. If the container is empty, returns a value-initialized `Out`.
+
+```cpp
+auto shortest = ranges::min(words, [](std::string const& word) {
+    return word.size();
+});
+```
+
+---
+
+### max\<T\>(T const& cont) <small>→ `T::value_type`</small>
+
+Returns the largest element in the container.
+```cpp
+int largest = ranges::max(numbers);
+```
+
+---
+
+### max\<Out, T\>(T const& cont, Projection projection) <small>→ `Out`</small>
+
+Applies the projection to each element and returns the largest projected value. If the container is empty, returns a value-initialized `Out`.
+
+```cpp
+auto longest = ranges::max(words, [](std::string const& word) -> size_t {
+    return word.size();
+});
+```
+
+---
+
+### reverse\<T\>(T&& cont) <small>→ `ReverseWrapper<T>`</small>
+
+Returns a wrapper that iterates over the container in reverse order.
+
+```cpp
+for (auto const& number: ranges::reverse(numbers)) {
+    //...
+}
+```
+
+---
+
+# JsonExpectedValue
 
 This mainly revolves around errors within JSON objects to be annoyingly sticky, since one error means all subsequent calls just do nothing. This fixes that by letting you do all the checks in one go, and `Ok`'ing it once at the end.
 
