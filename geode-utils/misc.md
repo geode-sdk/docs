@@ -41,6 +41,88 @@ A wrapper for CallFunc that takes a lambda.
 
 ---
 
+### utils::makeVisitor<...Ts>(Ts... callbacks) <small>→ `auto`</small>
+
+A helper function for creating an overloaded struct for an `std::visit` call.
+
+```cpp
+return std::visit(
+    utils::makeVisitor {
+        [](float val) {return "float";},
+        [](int val) {return "int";},
+        [](std::string_view val) {return "string";},
+        //...
+    },
+myVariant);
+```
+
+---
+
+### utils::getOr<T, ...Args>(std::variant<Args...> const& variant, T const& defValue) <small>→ `T`</small>
+
+Retrieves a value from a variant, or returns the fallback if the variant holds a different type.
+
+```cpp
+auto val = utils::getOr(myVariant, 3);
+```
+
+---
+
+### utils::hash(char const* str, int h = 0) <small>→ `unsigned int`</small>
+
+(Also accepts `str` as `std::string_view`, `wchar_t const*`, and `std::wstring_view`)
+
+Returns a simple `constexpr` hash of the given string.
+
+```cpp
+auto hash = utils::hash("hi there");
+```
+
+> :information_source: Suffixing a string literal with `_h` will use this method to hash it. Note this is only supported for `const char*` and `const wchar_t*` literals.
+
+---
+
+### utils::timeToAgoString(asp::SystemTime tp, bool abbreviated = false) <small>→ `std::string`</small>
+
+(Also accepts `std::chrono::system_clock::time_point tp`)
+
+Returns a string describing the given time point relative to now.
+
+```cpp
+auto timeRelativeStr = utils::timeToAgoString(myFutureTimePoint);
+```
+---
+
+### utils::getDisplayFactor() <small>→ `float`</small>
+
+Returns the ratio between physical and logical screen pixels.
+
+---
+
+### utils::getEnvironmentVariable(ZStringView name) <small>→ `std::string`</small>
+
+Retrieves the environment variable associated with `name`.
+
+---
+
+### utils::formatSystemError(int code) <small>→ `std::string`</small>
+
+Formats the given system error code into a readable string.
+
+---
+
+### utils::getSafeAreaRect() <small>→ `CCRect`</small>
+
+Returns the screen safe area, excluding cutouts, etc.
+
+---
+
+### utils::getInputTimestamp() <small>→ `double`</small>
+
+Returns the current input timestamp, in seconds.
+
+---
+
 # SeedValue and more
 
 > :information_source: These types are mainly used to represent values stored internally by Geometry Dash. You probably won't need to construct or manipulate them directly.
@@ -63,7 +145,7 @@ Various functions for interacting with ranged containers.
 
 ---
 
-### contains\<T\>(T const& cont, T::value_type const& elem) <small>→ `bool`</small>
+### ranges::contains\<T\>(T const& cont, T::value_type const& elem) <small>→ `bool`</small>
 
 Returns whether the container contains the given element.
 
@@ -73,7 +155,7 @@ bool hasFive = ranges::contains(numbers, 5);
 
 ---
 
-### contains\<T\>(T const& cont, Predicate fun) <small>→ `bool`</small>
+### ranges::contains\<T\>(T const& cont, Predicate fun) <small>→ `bool`</small>
 
 Returns whether any element in the container matches the predicate.
 
@@ -85,7 +167,7 @@ bool hasLargeNumber = ranges::contains(numbers, [](int n) -> bool {
 
 ---
 
-### find\<T\>(T const& cont, Predicate fun) <small>→ `std::optional<T::value_type>`</small>
+### ranges::find\<T\>(T const& cont, Predicate fun) <small>→ `std::optional<T::value_type>`</small>
 
 Returns a copy of the first element matching the predicate, or `std::nullopt` if no element matches.
 
@@ -97,7 +179,7 @@ auto result = ranges::find(numbers, [](int n) -> bool {
 
 ---
 
-### indexOf\<T\>(T const& cont, T::value_type const& elem) <small>→ `std::optional<size_t>`</small>
+### ranges::indexOf\<T\>(T const& cont, T::value_type const& elem) <small>→ `std::optional<size_t>`</small>
 
 Returns the index of the first element equal to the given value.
 
@@ -107,7 +189,7 @@ auto index = ranges::indexOf(numbers, 5);
 
 ---
 
-### indexOf\<T\>(T const& cont, Predicate fun) <small>→ `std::optional<size_t>`</small>
+### ranges::indexOf\<T\>(T const& cont, Predicate fun) <small>→ `std::optional<size_t>`</small>
 
 Returns the index of the first element matching the predicate, or `std::nullopt` if no element matches.
 
@@ -119,7 +201,7 @@ auto index = ranges::indexOf(numbers, [](int n) -> bool {
 
 ---
 
-### move\<T\>(T& cont, T::value_type const& elem, size_t to) <small>→ `bool`</small>
+### ranges::move\<T\>(T& cont, T::value_type const& elem, size_t to) <small>→ `bool`</small>
 
 Moves the first matching element to the specified index, returning a `bool` indicating its success.
 
@@ -129,7 +211,7 @@ ranges::move(numbers, 5, 0);
 
 ---
 
-### join\<T\>(T const& cont, std::string_view separator) <small>→ `std::string`</small>
+### ranges::join\<T\>(T const& cont, std::string_view separator) <small>→ `std::string`</small>
 
 Joins the elements of the container into a string, placing the separator between adjacent elements.
 
@@ -139,7 +221,7 @@ auto text = ranges::join(numbers, ", ");
 
 ---
 
-### join\<T, Out\>(T const& cont, std::string_view separator, Out out) <small>→ `std::string`</small>
+### ranges::join\<T, Out\>(T const& cont, std::string_view separator, Out out) <small>→ `std::string`</small>
 
 Joins the elements after converting them to the given form.
 
@@ -151,7 +233,7 @@ auto text = ranges::join(numbers, ", ", [](int n) -> std::string {
 
 ---
 
-### push\<T\>(T& cont, T const& other) <small>→ `T&`</small>
+### ranges::push\<T\>(T& cont, T const& other) <small>→ `T&`</small>
 
 Appends the elements of `other` to `cont` and returns `cont`.
 
@@ -161,7 +243,7 @@ ranges::push(numbers, moreNumbers);
 
 ---
 
-### concat\<T\>(T const& cont, T const& other) <small>→ `T`</small>
+### ranges::concat\<T\>(T const& cont, T const& other) <small>→ `T`</small>
 
 Returns a new container containing the elements of both input containers.
 
@@ -171,7 +253,7 @@ auto combined = ranges::concat(numbers, moreNumbers);
 
 ---
 
-### concat\<T\>(T const& cont, T::value_type const& elem) <small>→ `T`</small>
+### ranges::concat\<T\>(T const& cont, T::value_type const& elem) <small>→ `T`</small>
 
 Returns a new container containing the elements of `cont`, followed by `elem`.
 
@@ -181,7 +263,7 @@ auto combined = ranges::concat(numbers, 42);
 
 ---
 
-### remove\<T\>(T& cont, T::value_type const& elem) <small>→ `T&`</small>
+### ranges::remove\<T\>(T& cont, T::value_type const& elem) <small>→ `T&`</small>
 
 Removes all elements equal to the given value from the container and returns the modified container.
 
@@ -191,7 +273,7 @@ ranges::remove(numbers, 5);
 
 ---
 
-### remove\<T\>(T& cont, Predicate fun) <small>→ `T&`</small>
+### ranges::remove\<T\>(T& cont, Predicate fun) <small>→ `T&`</small>
 
 Removes all elements matching the predicate from the container and returns the modified container.
 
@@ -203,7 +285,7 @@ ranges::remove(numbers, [](int n) -> bool {
 
 ---
 
-### filter\<T\>(T const& cont, Predicate fun) <small>→ `T`</small>
+### ranges::filter\<T\>(T const& cont, Predicate fun) <small>→ `T`</small>
 
 Returns a new container containing only the elements matching the predicate.
 
@@ -215,7 +297,7 @@ auto positives = ranges::filter(numbers, [](int n) -> bool {
 
 ---
 
-### reduce\<R, T\>(T const& cont, Reducer fun) <small>→ `R`</small>
+### ranges::reduce\<R, T\>(T const& cont, Reducer fun) <small>→ `R`</small>
 
 Reduces the container to a single value. The reducer receives the accumulator by reference and updates it for each element.
 
@@ -227,7 +309,7 @@ int sum = ranges::reduce<int>(numbers, [](int& result, int n) -> void {
 
 ---
 
-### map\<Out, T\>(T const& cont, Mapper fun) <small>→ `Out`</small>
+### ranges::map\<Out, T\>(T const& cont, Mapper fun) <small>→ `Out`</small>
 
 Transforms each element using the mapper and returns the results in a new container of type `Out`.
 
@@ -239,7 +321,7 @@ auto strings = ranges::map<std::vector<std::string>>(numbers, [](int n) -> std::
 
 ---
 
-### min\<T\>(T const& cont) <small>→ `T::value_type`</small>
+### ranges::min\<T\>(T const& cont) <small>→ `T::value_type`</small>
 
 Returns the smallest element in the container.
 
@@ -249,7 +331,7 @@ int smallest = ranges::min(numbers);
 
 ---
 
-### min\<Out, T\>(T const& cont, Projection projection) <small>→ `Out`</small>
+### ranges::min\<Out, T\>(T const& cont, Projection projection) <small>→ `Out`</small>
 
 Applies the projection to each element and returns the smallest projected value. If the container is empty, returns a value-initialized `Out`.
 
@@ -261,7 +343,7 @@ auto shortest = ranges::min(words, [](std::string const& word) {
 
 ---
 
-### max\<T\>(T const& cont) <small>→ `T::value_type`</small>
+### ranges::max\<T\>(T const& cont) <small>→ `T::value_type`</small>
 
 Returns the largest element in the container.
 ```cpp
@@ -270,7 +352,7 @@ int largest = ranges::max(numbers);
 
 ---
 
-### max\<Out, T\>(T const& cont, Projection projection) <small>→ `Out`</small>
+### ranges::max\<Out, T\>(T const& cont, Projection projection) <small>→ `Out`</small>
 
 Applies the projection to each element and returns the largest projected value. If the container is empty, returns a value-initialized `Out`.
 
@@ -282,7 +364,7 @@ auto longest = ranges::max(words, [](std::string const& word) -> size_t {
 
 ---
 
-### reverse\<T\>(T&& cont) <small>→ `ReverseWrapper<T>`</small>
+### ranges::reverse\<T\>(T&& cont) <small>→ `ReverseWrapper<T>`</small>
 
 Returns a wrapper that iterates over the container in reverse order.
 
