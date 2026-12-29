@@ -5,7 +5,7 @@ order: 16
 
 # Versioning
 
-`class geode::VersionInfo`, `class geode::ComparableVesionInfo`
+`class geode::VersionInfo`, `class geode::ComparableVersionInfo`
 
 Geode uses a limited subset of SemVer, being `major.minor.patch` with optional `-beta.x`, `-alpha.x` and `-prerelease.x` tags.
 

@@ -7,7 +7,7 @@ order: 7
 
 `namespace geode::utils::string`
 
-> :information_source: Some of these functions have variants suffixed with `IP`, being short for **in-place**. Modifications to the string will be done directly on the string supplied rather than returning a separate one with the modification applied, and hence, the function will take a `string&`.
+> :information_source: Some of these functions have variants suffixed with `IP`, being short for **in-place**. Modifications to the string will be done directly on the string supplied rather than returning a separate one with the modification applied, and hence, the function will take the relevant parameter as a reference.
 
 ---
 ### string::wideToUtf8(std::wstring_view str) <small>→ `std::string`</small>

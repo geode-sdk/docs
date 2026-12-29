@@ -40,9 +40,4 @@ permission::requestPermission(Permission::ReadAllFiles, [](bool granted) -> void
 
 > :information_source: On Windows and macOS, all of these permissions will always be true unless they have been specifically restricted. On Android, they must always be granted manually by the user, and on iOS, only `RecordAudio` can be granted.
 
-```cpp
-auto status = permission::getPermissionStatus(Permission::ReadAllFiles);
-permission::requestPermission(Permission::ReadAllFiles);
-```
-
 ---
