@@ -28,37 +28,57 @@ auto menuLayerInitAddress = addresser::getVirtual(&MenuLayer::init);
 
 ---
 
-### addresser::getThunkOffset(Function func, Class self) <small>→ `intptr_t`</small>
+### addresser::getVirtualOffset(Function func) <small>→ `intptr_t`</small>
 
-Retrieves the `this` pointer adjustment for a class member function. Useful for when a method acts on a subclass of the given object.
+Retrieves the offset of the given virtual function inside the class's virtual function table.
 
 ```cpp
-Derived* object = new Derived();
-
-auto adjusted = geode::addresser::thunkAdjust(&Base::virtualMethod, object);
+auto virtualOffset = addresser::getVirtualOffset(&Derived::virtualFunc);
 ```
 
 ---
 
-### addresser::rthunkAdjust() <small>→ `intptr_t`</small>
+### addresser::getThunkOffset(Function func) <small>→ `intptr_t`</small>
+
+Retrieves the `this` pointer adjustment for a class member function. Useful for when a method acts on a subclass of the given object.
+
+```cpp
+auto adjustAmount = addresser::getThunkOffset(&Base::virtualMethod, object);
+```
+
+---
+
+### Addresser::thunkAdjust(Function func, Class self) <small>→ `Class`</small>
+
+Adjusts a class pointer to its appropriate base for the given method.
+
+```cpp
+Derived* object = new Derived();
+
+auto adjusted = addresser::thunkAdjust(&Base::virtualMethod, object);
+```
+
+---
+
+### addresser::rthunkAdjust(Function func, Class class) <small>→ `Class`</small>
 
 Undoes the pointer adjustment performed by `thunkAdjust`.
 
 ```cpp
 Derived* object = new Derived();
 
-auto adjusted = geode::addresser::thunkAdjust(&Base::virtualMethod, object);
-auto original = geode::addresser::rthunkAdjust(&Base::virtualMethod, adjusted);
+auto adjusted = addresser::thunkAdjust(&Base::virtualMethod, object);
+auto original = addresser::rthunkAdjust(&Base::virtualMethod, adjusted);
 ```
 
 ---
 
 ### addresser::cachedInstance\<Class\>() <small>→ `intptr_t`</small>
 
-Returns a cached instance of `Class`, creating one if it is not already cached.
+Returns a cached instance of `Class`, creating one if it is not already cached. Returns `nullptr` if neither can be satisfied.
 
 ```cpp
-auto instance = geode::addresser::cachedInstance<MyClass>();
+auto instance = addresser::cachedInstance<MyClass>();
 ```
 
 ---

@@ -26,7 +26,7 @@ There are two methods you need to know about:
 ### PickMode
 
 An enum used for file picker functions to determine the type of media that can be picked. Has three options:
-- `OpenFile`, to choose a folder to open
+- `OpenFile`, to choose a file to open
 - `SaveFile`, to choose a file for you to overwrite later
 - `OpenFolder`, to choose a directory to open
 
@@ -42,7 +42,7 @@ A small nested struct inside `FilePickOptions` (see below). It has two attribute
 ### FilePickOptions
 
 A small helper struct used to set options for picking files. Has two attributes:
-- `std::optional<asp::fs::Path> defaultPath`, being the default path to use if no file/folder was picked.
+- `std::optional<asp::fs::Path> defaultPath`, being the default path supplied to the picker.
 - `std::vector<Filter> filters`, being the filters to apply to the file pick operation.
 
 ---
@@ -135,7 +135,7 @@ auto contents = file::readBinary("myfile");
 
 ### file::readJson(asp::fs::PathView path) <small>→ `Result<matjson::Value>`</small>
 
-Attempts to read the contents of the given file as a JSON object.
+Attempts to read the contents of the given file as a JSON value.
 
 ```cpp
 auto contents = file::readJson("myfile.json");
@@ -156,7 +156,7 @@ if (value.isOk()) {
 
 ### file::readFromJson\<T\>(asp::fs::PathView path) <small>→ `Result<T>`</small>
 
-Attempts to read the contents of the given file as a JSON object, then converts it to an instance of the given class `T`.
+Attempts to read the contents of the given file as a JSON value, then converts it to an instance of the given class `T`.
 
 > :information_source: `T` must be serializable into a `matjson::Value`. This means that if `T` is your own custom class, you'll need to provide a `matjson::Serialize` struct for it, as shown in the example below.
 
@@ -295,7 +295,7 @@ file::pick(file::PickMode::OpenFolder, myOptions);
 Opens the native file picker to select many files and/or directories.
 
 ```cpp
-file::pick(myOptions);
+file::pickMany(myOptions);
 ```
 
 ---
@@ -330,7 +330,7 @@ auto zipRes = file::Zip::create();
 ### Zip::add(asp::fs::PathView entry, ByteSpan data) <small>→ `Result<void>`</small>
 (also accepts `std::string_view data`).
 
-Adds the given data as a new file in the archive under the given filename, overwriting an existing one.
+Adds the given data as a new file in the archive under the given filename.
 
 ```cpp
 // for some file::Zip* myZip
@@ -437,7 +437,7 @@ for (auto entry: entries) {
 
 ---
 
-### Unzip::hasEntry() <small>→ `bool`</small>
+### Unzip::hasEntry(asp::fs::PathView name) <small>→ `bool`</small>
 
 Checks whether an entry exists in this unzip.
 

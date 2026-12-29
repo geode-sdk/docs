@@ -71,6 +71,7 @@ if (auto* playLayer = cast::typeinfo_cast<PlayLayer*>(myNode)) {
 
 > :information_source: This function should *always* be used instead of the built-in `dynamic_cast`. The standard library implementation of `dynamic_cast` means that it will typically incorrectly fail for classes from other mods, and from the game itself.
 
+> :information_source: Like `dynamic_pointer_cast` in the C++ standard library, `typeinfo_pointer_cast` is provided for `std::shared_ptr`s.
 ---
 
 ### cast::exact_cast<T, F>(F const obj) <small>→ `T`</small>

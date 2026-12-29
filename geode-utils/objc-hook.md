@@ -41,3 +41,24 @@ $execute {
 ```
 
 ---
+### Other functions in geode::hook
+
+---
+
+### hook::addObjcMethod(char const* className, char const* selectorName, void* imp) <small>→ `Result<>`</small>
+
+Adds a new Objective-C method to the given class under the selector name.
+
+---
+
+### hook::getObjcMethodImp(char const* className, char const* selectorName) <small>→ `Result<void*>`</small>
+
+Retrieves the Objective-C method implementation for the given class's method name.
+
+---
+
+### hook::replaceObjcMethod(char const* className, char const* selectorName, void* imp) <small>→ `Result<>`</small>
+
+Replaces the given Objective-C method with `imp`.
+
+---

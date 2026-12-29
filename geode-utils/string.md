@@ -19,6 +19,8 @@ std::wstring myWideStr = //...
 std::string converted = string::wideToUtf8(myWideStr);
 ```
 
+> :warning: This function is windows-only, and may be lossy (irreversible).
+
 ---
 ### string::utf8ToWide(std::string_view str) <small>→ `std::wstring`</small>
 
@@ -28,6 +30,8 @@ Converts the given utf-8 string to a wide string.
 std::string myWideStr = //...
 std::wstring converted = string::utf8ToWide(myWideStr);
 ```
+
+> :warning: This function is windows-only, and may be lossy (irreversible).
 
 ---
 ### string::toLower(std::string str) <small>→ `std::string`</small>
@@ -186,7 +190,7 @@ bool isUtf8 = string::isUtf8(myStr);
 
 ### string::utf16ToUtf8(std::u16string_view str) <small>→ `Result<std::string>`</small>
 
-Attempts to convert the given UTF-18 string to UTF-8.
+Attempts to convert the given UTF-16 string to UTF-8.
 
 ---
 
@@ -198,7 +202,7 @@ Attempts to convert the given UTF-8 string to UTF-16.
 
 ### string::utf32ToUtf8(std::u32string_view str) <small>→ `Result<std::string>`</small>
 
-Attempts to conver the given UTF-32 string to UTF-8.
+Attempts to convert the given UTF-32 string to UTF-8.
 
 ---
 
@@ -208,7 +212,7 @@ Attempts to convert the given UTF-8 string to UTF-32.
 
 ---
 
-### string::splitView(std::string_view str, std::string_view split) <small>→ `std::vector<std::string_view>>`</small>
+### string::splitView(std::string_view str, std::string_view split) <small>→ `std::vector<std::string_view>`</small>
 
 Also accepts `char split`.
 

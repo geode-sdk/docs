@@ -10,7 +10,7 @@ order: 16
 Geode uses a limited subset of SemVer, being `major.minor.patch` with optional `-beta.x`, `-alpha.x` and `-prerelease.x` tags.
 
 ### VersionInfo
-- `VersionInfo(size_t major, size_t minor, size_t patch, std::optional<VersionTag> tag = {})` is a version number, defaulting to `v1.0.0`. It has the methods `getMajor`, `getMinor`, `getPatch` and `getTag` to retrieve the respective information, and has built-in operator overloads for comparisons.
+- `VersionInfo(size_t major, size_t minor, size_t patch, std::optional<VersionTag> tag = {})` constructs a version number, defaulting to `v1.0.0`. It has the methods `getMajor`, `getMinor`, `getPatch` and `getTag` to retrieve the respective information, and has built-in operator overloads for comparisons.
 - `VersionInfo::parse(std::string string) -> Result<VersionInfo>` parses a version from a string such as `v1.2.3` or `1.2.3-beta.1`. The leading `v` is optional, but all three components are required.
 - `toVString(bool includeTag = true) -> std::string` formats the version with a leading `v`, such as `v1.2.3-beta.1`.
 - `toNonVString(bool includeTag = true) -> std::string` behaves exactly the same as `toVString`, but does not include the `v`.

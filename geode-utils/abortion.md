@@ -28,6 +28,5 @@ utils::unreachable("unreachable code has been executed!");
 utils::unreachable(); // default message
 ```
 
-> :warning: `utils::unreachable` has been superseded by `std::unreachable` in C++23, which should be used instead.
-
+> :information_source: This is **very different** from `std::unreachable` in the C++ standard library, which invokes undefined behavior if reached. **Do not use the two interchangeably**. The result you will get is *not* the one you want.
 ---

@@ -127,12 +127,12 @@ Returns the current input timestamp, in seconds.
 
 > :information_source: These types are mainly used to represent values stored internally by Geometry Dash. You probably won't need to construct or manipulate them directly.
 
-A seed value stores an integer alongside a seed. The stored representation uses three components:
+A seed value stores an integer alongside a seed. The stored representation uses up to three components:
 - `V`, the original value stored
 - `S`, the seed
 - `R`, the encoded value, being `V + S`
 
-The letters in each type's name describe the order of its components in its internal storage, for example `SeedValueRSV` stores them in the order `encoded, seed, original`.
+The letters in each type's name describe the order of its components in its internal storage, for example `SeedValueRSV` stores them in the order `encoded, seed, original`. If a letter is not present, that component is not stored.
 
 The two main methods you will need to know about are `operator int` and `.value()`, which both do the same thing - return the original value.
 
@@ -211,9 +211,13 @@ ranges::move(numbers, 5, 0);
 
 ---
 
-### ranges::join\<T\>(T const& cont, std::string_view separator) <small>→ `std::string`</small>
+### ranges::join\<C, Output\>(C const& cont, Output const& separator) <small>→ `Output`</small>
+Overloads:
+- `join<C>(C const& cont, std::string_view separator) -> std::string`
+- `join<C, Output, Converter>(C const& cont, Output const& separator, Conv converter) -> Output`
 
-Joins the elements of the container into a string, placing the separator between adjacent elements.
+
+Joins the elements of the container into a string, placing the separator between adjacent elements, and running the converter where applicable.
 
 ```cpp
 auto text = ranges::join(numbers, ", ");
@@ -323,7 +327,7 @@ auto strings = ranges::map<std::vector<std::string>>(numbers, [](int n) -> std::
 
 ### ranges::min\<T\>(T const& cont) <small>→ `T::value_type`</small>
 
-Returns the smallest element in the container.
+Returns the smallest element in the container. If the container is empty, returns a value-initialized `T::value_type`.
 
 ```cpp
 int smallest = ranges::min(numbers);
@@ -345,7 +349,7 @@ auto shortest = ranges::min(words, [](std::string const& word) -> size_t {
 
 ### ranges::max\<T\>(T const& cont) <small>→ `T::value_type`</small>
 
-Returns the largest element in the container.
+Returns the largest element in the container. If empty, returns a value-initialized `T::value_type`.
 ```cpp
 int largest = ranges::max(numbers);
 ```
@@ -378,7 +382,7 @@ for (auto const& number: ranges::reverse(numbers)) {
 
 # JsonExpectedValue
 
-This mainly revolves around errors within JSON objects to be annoyingly sticky, since one error means all subsequent calls just do nothing. This fixes that by letting you do all the checks in one go, and `Ok`'ing it once at the end.
+This mainly revolves around errors within JSON objects to be annoyingly sticky, since one error means all subsequent calls just do nothing. This fixes that by letting you do all the checks in one go, and `Ok`'ing it once at the end. It's rare that you'll need to use this.
 
 For example:
 ```cpp
@@ -391,3 +395,16 @@ Result<Thing> parseThing(matjson::Value const& value) {
     return root.ok(thing);
 }
 ```
+Methods:
+- `is...()` - Type checks that don't set a validation error.
+- `assertIs...()` - Type assertions that set an error on mismatch.
+- `get<T>()` - Retrieve a value with a default.
+- `into()` - Move a parsed value into an existing variable.
+- `mustBe()` - Apply a custom validation predicate.
+- `has()` - Read an optional object property.
+- `hasNullable()` - Treat missing or null properties as optional.
+- `needs()` - Require a property.
+- `properties()` - Iterate object properties.
+- `checkUnknownKeys()` - Warn about unhandled keys.
+- `length()`, `at()`, `items()` - Work with arrays.
+- `json()`, `takeJson()` - Copy or move out the underlying JSON.

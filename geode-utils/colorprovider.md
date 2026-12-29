@@ -11,7 +11,7 @@ The `ColorProvider` is a shared collection of named colors. It lets texture pack
 
 All of the functions shown below also have equivalents for working with `ccColor3B` objects, assuming an alpha of 255, unless stated otherwise.
 
-> :information_source: Suffixing string literals with `_cc3b` and `_cc4b` for `ccColor3B` and `ccColor4B` respectively can be used to quickly retrieve colors you have created in your mod, for example `auto myColor = "my-color"_cc4b`. These will only work if you've prefixed your color identifiers with `_spr` when creating them.
+> :information_source: Suffixing string literals with `_cc3b` and `_cc4b` for `ccColor3B` and `ccColor4B` respectively can be used to quickly retrieve colors you have created in your mod, for example `auto myColor = "my-color"_cc4b`. These will only work if you've prefixed your color identifiers with `_spr` when creating them. Similarly, `_cc3b_gd` and `_cc4b_gd` look IDs up directly without expanding sprite names.
 
 ---
 
@@ -64,4 +64,12 @@ Removes the override present for the color associated with `id`, restoring the o
 ColorProvider::get()->reset("my-awesome-color");
 ```
 
+> :information_source: This function has no equivalent for `ccColor3B`.
+
+---
+
+### Events
+- `ColorProvidingEvent` is broadcast when a color is provided.
+- `ThemeIDProvidingEvent`
+- `NodeProvidingEvent` is used by themes to provide custom nodes.
 ---

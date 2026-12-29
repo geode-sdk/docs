@@ -25,7 +25,9 @@ Methods:
 - `min() -> uint64_t` returns the minimum value that can be generated. Always 0.
 - `max() -> uint64_t` returns the maximum value that can be generated. Always the limit of `uint64_t`.
 
-> :information_source: For templated generator functions, the type to generate a random value for must either be an integer type, a floating-point type, or a Boolean type. For Booleans, the generated value will either be true or false, for integer types, it will be within the limits for that type, and for floating-point types, it will always fall in the range `1.0f` - `2.0f`. This applies to all templated generator functions shown on this page.
+A default-constructed `generator` is seeded using `secureU64()`.
+
+> :information_source: For templated generator functions, the type to generate a random value for must either be an integer type, a floating-point type, or a Boolean type. For Booleans, the generated value will either be true or false, for integer types, it will be within the limits for that type, and for floating-point types, it will always fall in the range `0.0f` - `1.0f` **excluding 1.0f**. This applies to all templated generator functions shown on this page.
 
 ---
 
@@ -59,7 +61,7 @@ auto val = random::generate<int>();
 
 ### random::generate\<T, Y\>(T min, Y max) <small>→ `auto`</small>
 
-Generates a random value in the range [min, max].
+Generates a random value in the range min to max.
 
 ---
 
