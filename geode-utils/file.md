@@ -23,6 +23,38 @@ There are two methods you need to know about:
 
 ---
 
+### PickMode
+
+An enum used for file picker functions to determine the type of media that can be picked. Has three options:
+- `OpenFile`, to choose a folder to open
+- `SaveFile`, to choose a file for you to overwrite later
+- `OpenFolder`, to choose a directory to open
+
+---
+
+### Filter
+
+A small nested struct inside `FilePickOptions` (see below). It has two attributes:
+- `std::string description`, being the name of the filter.
+- `StringSet files`, being the file extensions the filter allows.
+---
+
+### FilePickOptions
+
+A small helper struct used to set options for picking files. Has two attributes:
+- `std::optional<asp::fs::Path> defaultPath`, being the default path to use if no file/folder was picked.
+- `std::vector<Filter> filters`, being the filters to apply to the file pick operation.
+
+---
+### Type aliases
+
+- `PickResult` is equivalent to `Result<std::optional<asp::fs::Path>>`.
+- `PickManyResult` is equivalent to `Result<std::vector<asp::fs::Path>>`.
+- `StringSet` is equivalent to `std::unordered_set<std::string, StringHash, std::equal_to<>>`
+- `StringHash` is a small helper struct for hashing strings.
+
+---
+
 ### file::createDirectory(asp::fs::PathView path) <small>→ `Result<void, FileError>`</small>
 
 Attempts to create the given directory.
@@ -234,6 +266,36 @@ $execute {
         //...
     }
 }
+```
+
+---
+
+### file::openFolder(asp::fs::PathView path) <small>→ `bool`</small>
+
+Opens a file/folder in the system file explorer UI, returning its success.
+
+```cpp
+bool didOpen = file::openFolder("myDir/myFolder");
+```
+
+---
+
+### file::pick(PickMode mode, FilePickOptions options) <small>→ `arc::Future<PickResult>`</small>
+
+Opens the native file picker to select a file or directory.
+
+```cpp
+file::pick(file::PickMode::OpenFolder, myOptions);
+```
+
+---
+
+### file::pickMany(FilePickOptions options) <small>→ `arc::Future<PickManyResult>`</small>
+
+Opens the native file picker to select many files and/or directories.
+
+```cpp
+file::pick(myOptions);
 ```
 
 ---
