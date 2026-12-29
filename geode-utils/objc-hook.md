@@ -41,7 +41,7 @@ $execute {
 ```
 
 ---
-### Other functions in geode::hook
+### Other functions
 
 ---
 

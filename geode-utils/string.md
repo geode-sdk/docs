@@ -19,7 +19,7 @@ std::wstring myWideStr = //...
 std::string converted = string::wideToUtf8(myWideStr);
 ```
 
-> :warning: This function is windows-only, and may be lossy (irreversible).
+> :warning: This function is Windows-only, and may be lossy (irreversible).
 
 ---
 ### string::utf8ToWide(std::string_view str) <small>→ `std::wstring`</small>
@@ -31,7 +31,7 @@ std::string myWideStr = //...
 std::wstring converted = string::utf8ToWide(myWideStr);
 ```
 
-> :warning: This function is windows-only, and may be lossy (irreversible).
+> :warning: This function is Windows-only, and may be lossy (irreversible).
 
 ---
 ### string::toLower(std::string str) <small>→ `std::string`</small>
