@@ -336,7 +336,7 @@ int smallest = ranges::min(numbers);
 Applies the projection to each element and returns the smallest projected value. If the container is empty, returns a value-initialized `Out`.
 
 ```cpp
-auto shortest = ranges::min(words, [](std::string const& word) {
+auto shortest = ranges::min(words, [](std::string const& word) -> size_t {
     return word.size();
 });
 ```
