@@ -230,7 +230,7 @@ string::filter(myStr, "abcdefg");
 
 ---
 
-### string::remove(std::string_view filter, std::string_view disallowed)
+### string::remove(std::string_view filter, std::string_view disallowed) <small>→ `std::string`</small>
 
 Returns the given string with any characters in `disallowed` removed.
 
